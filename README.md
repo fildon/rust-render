@@ -1,31 +1,28 @@
 # Rust Render
 
-A project to render animated scenes using Rust compiled to WASM
+An animated [Julia set](https://en.wikipedia.org/wiki/Julia_set), rendered in Rust and WebAssembly.
 
-[Deployed on rupertmckay.com](https://rupertmckay.com/rust-render)
+See it at https://rupertmckay.com/rust-render/
 
-## Local Development
+## Local development
 
-1. Install project dependencies
+You need [Rust](https://rust-lang.org/tools/install/) and [pnpm](https://pnpm.io/).
 
-   ```sh
-   npm i
-   ```
+```sh
+pnpm install
+pnpm dev
+```
 
-2. Build project
+Then open http://localhost:8004
 
-   ```sh
-   npm run build
-   ```
+```sh
+pnpm test
+```
 
-3. Serve build output on localhost
-
-   ```sh
-   npm run serve
-   ```
-
-4. Open [localhost](http://localhost:8080/)
+- `src/lib.rs` works out how quickly each point escapes
+- `src/palette.rs` turns that into a colour
+- `src/index.ts` puts the pixels on the page
 
 ## Thanks
 
-Huge thanks to the [wasm-bindgen docs](https://rustwasm.github.io/wasm-bindgen/examples/julia.html) for fantastic documentation and a thorough collection of examples.
+This started from the [wasm-bindgen docs](https://rustwasm.github.io/wasm-bindgen/examples/julia.html), which have a thorough collection of examples.

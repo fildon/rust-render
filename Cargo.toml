@@ -2,22 +2,20 @@
 name = "rust-render"
 version = "0.1.0"
 authors = ["Rupert McKay"]
-edition = "2018"
-description = "A program for rending with Rust"
+edition = "2021"
+description = "An animated Julia set, rendered in Rust and WebAssembly"
 repository = "https://github.com/fildon/rust-render"
-rust-version = "1.56"
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-wasm-bindgen = "0.2.74"
-rand = "0.8.5"
-getrandom = { version = "0.2", features = ["js"] }
+wasm-bindgen = "0.2"
 
-[dependencies.web-sys]
-version = "0.3.4"
-features = [
-  'ImageData',
-  'CanvasRenderingContext2d',
-]
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

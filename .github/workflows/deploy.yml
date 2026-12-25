@@ -1,41 +1,28 @@
-name: Deploy
+name: Build
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
 permissions:
   contents: write
-
-env:
-  NODE_VERSION: "16.x"
-
 jobs:
-  deploy:
+  build:
+    name: Build and Deploy
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
-      - name: 🤖 Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v3
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: 26
+          cache: pnpm
 
-      - name: 📦 Cache Node modules
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.OS }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.OS }}-node-
-            ${{ runner.OS }}-
-
-      - name: 📥 Install deps
-        run: npm ci
-
-      - name: 🚧 npm build
-        run: npm run build
+      - name: 🔧 Test and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm run build
 
       - name: 🚀 Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
