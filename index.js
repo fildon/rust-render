@@ -1,1 +1,211 @@
-!function(e){function t(t){for(var n,o,i=t[0],a=t[1],u=0,c=[];u<i.length;u++)o=i[u],Object.prototype.hasOwnProperty.call(r,o)&&r[o]&&c.push(r[o][0]),r[o]=0;for(n in a)Object.prototype.hasOwnProperty.call(a,n)&&(e[n]=a[n]);for(f&&f(t);c.length;)c.shift()()}var n={},r={0:0};var o={};var i={7:function(){return{"./index_bg.js":{__wbindgen_object_drop_ref:function(e){return n[2].exports.e(e)},__wbg_putImageData_f157d52a70a206d5:function(e,t,r,o){return n[2].exports.c(e,t,r,o)},__wbg_clearRect_517d3360d8be8a55:function(e,t,r,o,i){return n[2].exports.a(e,t,r,o,i)},__wbg_newwithu8clampedarrayandsh_e2b3fce567acd708:function(e,t,r,o){return n[2].exports.b(e,t,r,o)},__wbindgen_throw:function(e,t){return n[2].exports.f(e,t)}}}}};function a(t){if(n[t])return n[t].exports;var r=n[t]={i:t,l:!1,exports:{}};return e[t].call(r.exports,r,r.exports,a),r.l=!0,r.exports}a.e=function(e){var t=[],n=r[e];if(0!==n)if(n)t.push(n[2]);else{var u=new Promise((function(t,o){n=r[e]=[t,o]}));t.push(n[2]=u);var c,s=document.createElement("script");s.charset="utf-8",s.timeout=120,a.nc&&s.setAttribute("nonce",a.nc),s.src=function(e){return a.p+""+e+".index.js"}(e);var f=new Error;c=function(t){s.onerror=s.onload=null,clearTimeout(l);var n=r[e];if(0!==n){if(n){var o=t&&("load"===t.type?"missing":t.type),i=t&&t.target&&t.target.src;f.message="Loading chunk "+e+" failed.\n("+o+": "+i+")",f.name="ChunkLoadError",f.type=o,f.request=i,n[1](f)}r[e]=void 0}};var l=setTimeout((function(){c({type:"timeout",target:s})}),12e4);s.onerror=s.onload=c,document.head.appendChild(s)}return({2:[7]}[e]||[]).forEach((function(e){var n=o[e];if(n)t.push(n);else{var r,u=i[e](),c=fetch(a.p+""+{7:"dfbceda16aadb13d01bc"}[e]+".module.wasm");if(u instanceof Promise&&"function"==typeof WebAssembly.compileStreaming)r=Promise.all([WebAssembly.compileStreaming(c),u]).then((function(e){return WebAssembly.instantiate(e[0],e[1])}));else if("function"==typeof WebAssembly.instantiateStreaming)r=WebAssembly.instantiateStreaming(c,u);else{r=c.then((function(e){return e.arrayBuffer()})).then((function(e){return WebAssembly.instantiate(e,u)}))}t.push(o[e]=r.then((function(t){return a.w[e]=(t.instance||t).exports})))}})),Promise.all(t)},a.m=e,a.c=n,a.d=function(e,t,n){a.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:n})},a.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},a.t=function(e,t){if(1&t&&(e=a(e)),8&t)return e;if(4&t&&"object"==typeof e&&e&&e.__esModule)return e;var n=Object.create(null);if(a.r(n),Object.defineProperty(n,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var r in e)a.d(n,r,function(t){return e[t]}.bind(null,r));return n},a.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return a.d(t,"a",t),t},a.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},a.p="",a.oe=function(e){throw console.error(e),e},a.w={};var u=window.webpackJsonp=window.webpackJsonp||[],c=u.push.bind(u);u.push=t,u=u.slice();for(var s=0;s<u.length;s++)t(u[s]);var f=c;a(a.s=0)}([function(e,t,n){Promise.all([n.e(1),n.e(2)]).then(n.bind(null,1)).then(({render_to_ctx:e})=>{const t=document.querySelector("canvas").getContext("2d"),n=r=>{e(t,r),requestAnimationFrame(n)};requestAnimationFrame(n)})}]);
+// pkg/rust_render.js
+var Renderer = class {
+  __destroy_into_raw() {
+    const ptr = this.__wbg_ptr;
+    this.__wbg_ptr = 0;
+    RendererFinalization.unregister(this);
+    return ptr;
+  }
+  free() {
+    const ptr = this.__destroy_into_raw();
+    wasm.__wbg_renderer_free(ptr, 0);
+  }
+  /**
+   * @param {number} width
+   * @param {number} height
+   */
+  constructor(width, height) {
+    const ret = wasm.renderer_new(width, height);
+    this.__wbg_ptr = ret;
+    RendererFinalization.register(this, this.__wbg_ptr, this);
+    return this;
+  }
+  /**
+   * Where the pixels are in memory, so that they can be read without a copy
+   * @returns {number}
+   */
+  pixels() {
+    const ret = wasm.renderer_pixels(this.__wbg_ptr);
+    return ret >>> 0;
+  }
+  /**
+   * @param {number} timestamp
+   */
+  render(timestamp) {
+    wasm.renderer_render(this.__wbg_ptr, timestamp);
+  }
+};
+if (Symbol.dispose) Renderer.prototype[Symbol.dispose] = Renderer.prototype.free;
+function __wbg_get_imports() {
+  const import0 = {
+    __proto__: null,
+    __wbg___wbindgen_throw_a69a1cfc42edeaa0: function(arg0, arg1) {
+      throw new Error(getStringFromWasm0(arg0, arg1));
+    },
+    __wbindgen_init_externref_table: function() {
+      const table = wasm.__wbindgen_externrefs;
+      table.set(0, void 0);
+      table.set(1024, void 0);
+      table.set(1025, null);
+      table.set(1026, true);
+      table.set(1027, false);
+    }
+  };
+  return {
+    __proto__: null,
+    "./rust_render_bg.js": import0
+  };
+}
+var RendererFinalization = typeof FinalizationRegistry === "undefined" ? { register: () => {
+}, unregister: () => {
+} } : new FinalizationRegistry((ptr) => wasm.__wbg_renderer_free(ptr, 1));
+function getStringFromWasm0(ptr, len) {
+  ptr = ptr >>> 0;
+  if (len <= 12) {
+    const mem = getUint8ArrayMemory0();
+    const end = ptr + len;
+    let str = "";
+    let i = ptr;
+    for (; i + 4 <= end; i += 4) {
+      const a = mem[i], b = mem[i + 1], c = mem[i + 2], d = mem[i + 3];
+      if ((a | b | c | d) > 127) break;
+      str += String.fromCharCode(a, b, c, d);
+    }
+    for (; i < end; i++) {
+      if (mem[i] > 127) break;
+      str += String.fromCharCode(mem[i]);
+    }
+    if (i === end) return str;
+  }
+  return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
+}
+var cachedUint8ArrayMemory0 = null;
+function getUint8ArrayMemory0() {
+  if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {
+    cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
+  }
+  return cachedUint8ArrayMemory0;
+}
+var cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+cachedTextDecoder.decode();
+var MAX_SAFARI_DECODE_BYTES = 2146435072;
+var numBytesDecoded = 0;
+function decodeText(bytes) {
+  numBytesDecoded += bytes.length;
+  if (numBytesDecoded >= MAX_SAFARI_DECODE_BYTES) {
+    cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+    cachedTextDecoder.decode();
+    numBytesDecoded = bytes.length;
+  }
+  return cachedTextDecoder.decode(bytes);
+}
+var wasmModule;
+var wasmInstance;
+var wasm;
+function __wbg_finalize_init(instance, module) {
+  wasmInstance = instance;
+  wasm = instance.exports;
+  wasmModule = module;
+  cachedUint8ArrayMemory0 = null;
+  wasm.__wbindgen_start();
+  return wasm;
+}
+async function __wbg_load(module, imports) {
+  if (typeof Response === "function" && module instanceof Response) {
+    if (!module.ok) {
+      throw new Error(`failed to fetch Wasm: ${module.status} ${module.statusText} fetching '${module.url}'`);
+    }
+    if (typeof WebAssembly.instantiateStreaming === "function") {
+      try {
+        return await WebAssembly.instantiateStreaming(module, imports);
+      } catch (e) {
+        const validResponse = expectedResponseType(module.type);
+        if (validResponse && module.headers.get("Content-Type") !== "application/wasm") {
+          console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n", e);
+        } else {
+          throw e;
+        }
+      }
+    }
+    const bytes = await module.arrayBuffer();
+    return await WebAssembly.instantiate(bytes, imports);
+  } else {
+    const instance = await WebAssembly.instantiate(module, imports);
+    if (instance instanceof WebAssembly.Instance) {
+      return { instance, module };
+    } else {
+      return instance;
+    }
+  }
+  function expectedResponseType(type) {
+    switch (type) {
+      case "basic":
+      case "cors":
+      case "default":
+        return true;
+    }
+    return false;
+  }
+}
+var __wbg_init_promise;
+async function __wbg_init(module_or_path) {
+  if (wasm !== void 0) return wasm;
+  if (__wbg_init_promise === void 0) {
+    __wbg_init_promise = __wbg_init_once(module_or_path);
+    __wbg_init_promise.catch(() => {
+      __wbg_init_promise = void 0;
+    });
+  }
+  return __wbg_init_promise;
+}
+async function __wbg_init_once(module_or_path) {
+  if (module_or_path !== void 0) {
+    if (Object.getPrototypeOf(module_or_path) === Object.prototype) {
+      ({ module_or_path } = module_or_path);
+    } else {
+      console.warn("using deprecated parameters for the initialization function; pass a single object instead");
+    }
+  }
+  if (module_or_path === void 0) {
+    module_or_path = new URL("rust_render_bg.wasm", import.meta.url);
+  }
+  const imports = __wbg_get_imports();
+  if (typeof module_or_path === "string" || typeof Request === "function" && module_or_path instanceof Request || typeof URL === "function" && module_or_path instanceof URL) {
+    module_or_path = fetch(module_or_path);
+  }
+  const { instance, module } = await __wbg_load(await module_or_path, imports);
+  return __wbg_finalize_init(instance, module);
+}
+
+// src/index.ts
+var maxPixels = 13e5;
+var canvas = document.querySelector("canvas");
+var context = canvas.getContext("2d", { alpha: false });
+var { memory } = await __wbg_init({ module_or_path: "rust_render_bg.wasm" });
+var fitToScreen = () => {
+  const { innerWidth, innerHeight, devicePixelRatio } = window;
+  const scale = Math.min(
+    devicePixelRatio,
+    Math.sqrt(maxPixels / (innerWidth * innerHeight))
+  );
+  canvas.width = Math.max(1, Math.round(innerWidth * scale));
+  canvas.height = Math.max(1, Math.round(innerHeight * scale));
+  return new Renderer(canvas.width, canvas.height);
+};
+var renderer = fitToScreen();
+window.addEventListener("resize", () => {
+  renderer.free();
+  renderer = fitToScreen();
+});
+var paintFrame = (timestamp) => {
+  renderer.render(timestamp);
+  const { width, height } = canvas;
+  const pixels = new Uint8ClampedArray(
+    memory.buffer,
+    renderer.pixels(),
+    width * height * 4
+  );
+  context.putImageData(new ImageData(pixels, width, height), 0, 0);
+  requestAnimationFrame(paintFrame);
+};
+requestAnimationFrame(paintFrame);
